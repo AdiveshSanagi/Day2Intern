@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Simple Calculator</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background-color: #010007a8;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    .calculator {
+      background-color: #867b52;
+      padding: 30px;
+      border-radius: 10px;
+      box-shadow: 0 0 15px rgba(0, 0, 0, 0.1);
+      width: 300px;
+    }
+
+    .calculator:hover{
+        box-shadow: 0 0 25px rgba(0, 0, 0, 0.5);
+        background-color: darkslategray;
+
+    }
+    .calculator h2 {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+    
+    .calculator h2:hover{
+        color: #7ce2f0;
+        text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+    }
+    .calculator label {
+      display: block;
+      margin: 10px 0 5px;
+      font-weight: bold;
+    }
+
+    .calculator input[type="number"],
+    .calculator input[type="text"] {
+      width: 100%;
+      padding: 10px;
+      font-size: 16px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+      box-sizing: border-box;
+    }
+
+    .calculator button {
+      width: 100%;
+      padding: 10px;
+      background-color: #007bff;
+      color: white;
+      font-size: 16px;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      margin-top: 15px;
+    }
+
+    .calculator button:hover {
+      background-color: #0056b3;
+    }
+
+    .result {
+      margin-top: 20px;
+      text-align: center;
+      font-size: 18px;
+      font-weight: bold;
+      color: #15ee4c;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="calculator">
+    <h2>Simple Calculator</h2>
+
+    <label for="num1"></label>
+    <input type="number" id="num1" placeholder="Enter First Number">
+
+    <label for="operator"></label>
+    <input type="text" id="operator" placeholder="Enter Operator (+, -, *, /)">
+
+    <label for="num2"></label>
+    <input type="number" id="num2" placeholder="Enter Second Number">
+
+    <button id="calculateBtn">Calculate</button>
+
+    <div class="result">
+      Result: <span id="result"></span>
+    </div>
+  </div>
+
+  <script>
+    document.getElementById("calculateBtn").addEventListener("click", function() {
+      const num1 = parseFloat(document.getElementById("num1").value);
+      const num2 = parseFloat(document.getElementById("num2").value);
+      const operator = document.getElementById("operator").value.trim();
+      let result;
+
+      switch (operator) {
+        case '+':
+          result = num1 + num2;
+          break;
+        case '-':
+          result = num1 - num2;
+          break;
+        case '*':
+          result = num1 * num2;
+          break;
+        case '/':
+          result = num2 !== 0 ? num1 / num2 : 'Cannot divide by zero';
+          break;
+        default:
+          result = 'Invalid operator';
+      }
+
+      document.getElementById("result").textContent = result;
+    });
+  </script>
+
+</body>
+</html>
+     
